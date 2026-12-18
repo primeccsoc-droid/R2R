@@ -1,7 +1,7 @@
 ﻿"use client";
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Check, ArrowRight, Shield, Zap, FileText, HelpCircle } from "lucide-react";
+import { Check, ArrowRight, Shield, Zap, FileText, HelpCircle, Sparkles } from "lucide-react";
 import Link from "next/link";
 
 const plans = [
@@ -18,7 +18,7 @@ const plans = [
       "No founder or revenue data",
       "Community support",
     ],
-    cta: "Start Free",
+    cta: "Start Starter",
     highlight: false,
   },
   {
@@ -96,8 +96,8 @@ const faqs = [
     a: "A query answered directly from R2R's truth-only dataset or your private workspace—never from founder, revenue, or funding data.",
   },
   {
-    q: "How does the 14-day free trial work?",
-    a: "Every paid plan includes a 14-day free trial. No credit card required to start.",
+    q: "How does the 30-day Zero Plan demo work?",
+    a: "Every new user gets a 30-day free demo with no credit card required. You can explore Ask, Builder, and Core Stack before choosing a paid plan.",
   },
   {
     q: "Is my data safe?",
@@ -113,7 +113,7 @@ export default function PricingPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   async function handleAction(plan: string) {
-    if (plan === "Starter") {
+    if (plan === "Starter" || plan === "Zero") {
       window.location.href = "/ask";
       return;
     }
@@ -128,23 +128,53 @@ export default function PricingPage() {
 
   return (
     <main className="min-h-screen bg-zinc-950 text-zinc-100">
-      <nav className="border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur px-6 py-4 flex items-center justify-between">
-        <Link href="/" className="font-bold">R2R <span className="text-blue-400 text-xs">EDGE</span></Link>
-        <Link href="/ask" className="text-sm text-zinc-400 hover:text-white">Back to Ask</Link>
-      </nav>
-
-      <section className="max-w-6xl mx-auto px-6 pt-20 pb-12 text-center">
+      {/* Hero */}
+      <section className="container-x pt-20 pb-10 text-center">
         <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
           className="text-3xl md:text-5xl font-bold tracking-tight">
           Simple, transparent <span className="text-blue-400">pricing.</span>
         </motion.h1>
         <p className="text-zinc-400 mt-4 text-base max-w-2xl mx-auto">
-          Start at ₹199/month. Scale as your architecture grows. No hidden fees, no founder data.
+          Start free for 30 days. Upgrade only when you're ready. No hidden fees, no founder data.
         </p>
       </section>
 
-      {/* 5 Tiers Grid */}
-      <section className="max-w-6xl mx-auto px-6 pb-16 grid md:grid-cols-5 gap-5">
+      {/* ZERO PLAN HERO (30-Day Demo) */}
+      <section className="container-x pb-12">
+        <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}
+          className="surface border-2 border-blue-500/50 p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div>
+            <div className="inline-flex items-center gap-2 text-xs px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-300 mb-3">
+              <Sparkles size={13}/> 30-Day Free Demo
+            </div>
+            <h2 className="text-3xl md:text-4xl font-bold">
+              Zero Plan — <span className="text-emerald-400">₹0</span>
+            </h2>
+            <p className="text-zinc-400 mt-2 max-w-xl text-sm md:text-base">
+              Full access to Ask Truth, Builder preview, and Core Stack for 30 days. No credit card. No commitment.
+            </p>
+            <ul className="mt-4 grid sm:grid-cols-2 gap-2 text-sm text-zinc-300">
+              {[
+                "30 days full demo access",
+                "Ask Truth (up to 5 queries/day)",
+                "Builder preview + Core Stack",
+                "No credit card required",
+              ].map((f) => (
+                <li key={f} className="flex items-center gap-2">
+                  <Check size={15} className="text-blue-400"/> {f}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Link href="/ask"
+            className="btn-primary flex items-center gap-2 text-base shrink-0">
+            Start 30-Day Demo <ArrowRight size={16}/>
+          </Link>
+        </motion.div>
+      </section>
+
+      {/* 5 Paid Tiers */}
+      <section className="container-x pb-16 grid md:grid-cols-5 gap-5">
         {plans.map((p, i) => (
           <motion.div key={p.name} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.06 * i }}
             className={`rounded-2xl p-6 flex flex-col ${p.highlight ? "bg-zinc-900 border-2 border-blue-500/50 shadow-lg shadow-blue-500/10" : "bg-zinc-900/50 border border-zinc-800"}`}>
@@ -174,53 +204,42 @@ export default function PricingPage() {
         ))}
       </section>
 
-      {/* Trust + Value Props */}
-      <section className="max-w-6xl mx-auto px-6 pb-12 grid md:grid-cols-3 gap-4 text-sm">
-        <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-5 flex items-start gap-3">
+      {/* Value Props */}
+      <section className="container-x pb-12 grid md:grid-cols-3 gap-4 text-sm">
+        <div className="surface p-5 flex items-start gap-3">
           <Shield className="text-blue-400 mt-0.5" size={18}/>
           <div><b>Truth-Only</b><br/><span className="text-zinc-400">No founder, revenue, or funding data—ever.</span></div>
         </div>
-        <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-5 flex items-start gap-3">
+        <div className="surface p-5 flex items-start gap-3">
           <Zap className="text-blue-400 mt-0.5" size={18}/>
           <div><b>Edge-Powered</b><br/><span className="text-zinc-400">Deployed on Cloudflare Workers, private by design.</span></div>
         </div>
-        <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-5 flex items-start gap-3">
+        <div className="surface p-5 flex items-start gap-3">
           <FileText className="text-blue-400 mt-0.5" size={18}/>
           <div><b>Export &amp; Cancel</b><br/><span className="text-zinc-400">Export your blueprints anytime. No lock-in.</span></div>
         </div>
       </section>
 
-      {/* Trusted Bar */}
-      <section className="max-w-6xl mx-auto px-6 pb-12 text-center">
-        <p className="text-sm text-zinc-400">Trusted by builders worldwide · 14,030 verified examples</p>
-      </section>
-
       {/* FAQ */}
-      <section className="max-w-4xl mx-auto px-6 pb-24">
+      <section className="container-x pb-24">
         <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
           <HelpCircle className="text-blue-400" size={22}/> Frequently Asked Questions
         </h2>
         <div className="space-y-3">
           {faqs.map((f, i) => (
-            <div key={i} className="bg-zinc-900/60 border border-zinc-800 rounded-xl overflow-hidden">
+            <div key={i} className="surface overflow-hidden">
               <button onClick={() => setOpenFaq(openFaq === i ? null : i)}
                 className="w-full text-left px-5 py-4 flex items-center justify-between text-sm font-medium hover:bg-zinc-800/40">
                 {f.q}
                 <ArrowRight size={15} className={`text-zinc-500 transition-transform ${openFaq === i ? "rotate-90" : ""}`}/>
               </button>
               {openFaq === i && (
-                <div className="px-5 pb-4 text-sm text-zinc-400 border-t border-zinc-800/80 pt-3">
-                  {f.a}
-                </div>
+                <div className="px-5 pb-4 text-sm text-zinc-400 border-t border-zinc-800/80 pt-3">{f.a}</div>
               )}
             </div>
           ))}
         </div>
       </section>
-
-      <footer className="border-t border-zinc-800/80 py-8 text-center text-xs text-zinc-500">
-        © {new Date().getFullYear()} R2R · reel.top · Built on Qwen3-8B (Apache 2.0)
-      </footer>
     </main>
   );
 }
