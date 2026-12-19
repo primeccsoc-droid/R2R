@@ -135,8 +135,9 @@ export default function EnterprisePage() {
       </section>
 
       <footer className="border-t border-zinc-800/80 py-8 text-center text-xs text-zinc-500">
-        © {new Date().getFullYear()} R2R · reel.top · Built on Qwen3-8B (Apache 2.0)
+        © {2026} R2R · reel.top · Built on Qwen3-8B (Apache 2.0)
       </footer>
     </main>
   );
 }
+

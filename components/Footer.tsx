@@ -38,14 +38,14 @@ export default function Footer() {
             <li><Link href="/about">About</Link></li>
             <li><Link href="/resources">Resources</Link></li>
             <li><Link href="/login">Sign in</Link></li>
-            <li>Privacy Notice</li>
-            <li>Terms of Service</li>
-            <li>Security</li>
+            <li><Link href="/privacy">Privacy Notice</Link></li>
+            <li><Link href="/terms">Terms of Service</Link></li>
+            <li><Link href="/security">Security</Link></li>
           </ul>
         </div>
       </div>
       <div className="container-x pt-8 mt-8 border-t border-zinc-800/80 text-xs text-zinc-500 text-center">
-        © {new Date().getFullYear()} R2R · reel.top · Built on Qwen3-8B (Apache 2.0) · Truth-Only
+        © 2026 R2R · reel.top · Built on Qwen3-8B (Apache 2.0) · Truth-Only
       </div>
     </footer>
   );
