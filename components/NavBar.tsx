@@ -1,7 +1,7 @@
 ﻿"use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import { ChevronDown, ArrowRight } from "lucide-react";
+import { ChevronDown, ArrowRight, Sun, Moon, LifeBuoy } from "lucide-react";
 
 const groups = [
   {
@@ -31,16 +31,22 @@ const groups = [
     items: [
       ["Documentation", "/resources"],
       ["About", "/about"],
-      ["Team", "/team"],
       ["Pricing", "/pricing"],
+      ["Customer Support", "/support-ticket"],
     ],
   },
 ];
 
 export default function NavBar() {
   const [open, setOpen] = useState<string | null>(null);
+  const [dark, setDark] = useState(true);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", dark);
+  }, [dark]);
+
   return (
-    <header className="sticky top-0 z-50 border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-md dark:bg-zinc-950/80">
       <div className="container-x h-16 flex items-center justify-between">
         <Link href="/" className="font-bold text-lg tracking-tight">
           R2R <span className="text-blue-400 text-xs font-medium">EDGE</span>
@@ -54,7 +60,7 @@ export default function NavBar() {
                 {g.label} <ChevronDown size={14}/>
               </button>
               {open === g.label && (
-                <div className="absolute top-full left-0 mt-2 w-60 bg-zinc-900 border border-zinc-800 rounded-xl p-2 shadow-xl">
+                <div className="absolute top-full left-0 mt-2 w-56 bg-zinc-900 border border-zinc-800 rounded-xl p-2 shadow-xl">
                   {g.items.map(([name, href]) => (
                     <Link key={name} href={href}
                       className="block px-3 py-2 text-sm rounded-lg hover:bg-zinc-800 text-zinc-300">
@@ -65,9 +71,11 @@ export default function NavBar() {
               )}
             </div>
           ))}
-          <Link href="/pricing" className="px-3 py-2 rounded-lg hover:bg-zinc-900">Pricing</Link>
         </nav>
         <div className="flex items-center gap-3">
+          <button onClick={() => setDark(!dark)} className="p-2 rounded-lg hover:bg-zinc-900 text-zinc-400" title="Toggle theme">
+            {dark ? <Sun size={16}/> : <Moon size={16}/>}
+          </button>
           <Link href="/login" className="text-sm text-zinc-400 hover:text-white">Sign in</Link>
           <Link href="/ask" className="btn-primary text-sm flex items-center gap-1.5">
             Start Free <ArrowRight size={15}/>

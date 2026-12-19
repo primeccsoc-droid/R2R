@@ -2,9 +2,8 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
-  ShieldCheck, Sparkles, Terminal, Layers, Cpu, Globe, Users, Building2,
-  ArrowRight, CheckCircle2, LifeBuoy, Headphones, MessageSquare, TrendingUp,
-  Megaphone, Plug, Lock, Zap
+  ShieldCheck, Sparkles, Terminal, Layers, Cpu, Globe, Building2, ArrowRight,
+  CheckCircle2, LifeBuoy, Headphones, MessageSquare, TrendingUp, Megaphone, Plug, Lock, Zap
 } from "lucide-react";
 
 const suite = [
@@ -20,8 +19,8 @@ const suite = [
 ];
 
 const segments = [
-  { title: "Solo Founders / Startups", desc: "No large team, limited architecture expertise → AI Builder + Truth-Only Ask deliver a full blueprint." },
-  { title: "Small Businesses (SMEs)", desc: "Enterprise SaaS is expensive and complex → Start at ₹199/month with 90% AI automation." },
+  { title: "Startups", desc: "No large team, limited architecture expertise → AI Builder + Truth-Only Ask deliver a full blueprint." },
+  { title: "SMEs", desc: "Enterprise SaaS is expensive and complex → Start at ₹199/month with AI automation." },
   { title: "Industries", desc: "Manual processes, no dedicated IT team → ServiceDesk, SupportHub, SalesFlow, Campaigns." },
   { title: "Global Enterprises", desc: "Compliance, SSO, scale → Dedicated endpoints, SLA, audit logs, SSO." },
 ];
@@ -30,11 +29,11 @@ const integrations = ["Cloudflare", "Hugging Face", "Stripe", "Razorpay", "Supab
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-zinc-950 text-zinc-100">
+    <main className="min-h-screen">
       {/* Hero */}
       <section className="container-x pt-24 pb-20 text-center">
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
-          className="inline-flex items-center gap-2 text-xs px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 mb-8">
+          className="inline-flex items-center gap-2 text-xs px-3 py-1 rounded-full surface text-zinc-400 mb-8">
           <ShieldCheck size={14} className="text-blue-400"/> Truth-Only · Verified SaaS Intelligence
         </motion.div>
         <motion.h1 initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}
@@ -52,22 +51,7 @@ export default function Home() {
           <Link href="/ask" className="btn-primary flex items-center gap-2">
             Start Exploring <ArrowRight size={18}/>
           </Link>
-          <Link href="/enterprise" className="btn-ghost">
-            Enterprise Solutions
-          </Link>
-        </div>
-      </section>
-
-      {/* 90% AI + 10% Human */}
-      <section className="container-x pb-20">
-        <div className="surface p-10 text-center">
-          <p className="text-xs uppercase tracking-wider text-blue-400 mb-3">Operating Model</p>
-          <h2 className="text-3xl md:text-4xl font-bold">
-            90% <span className="text-blue-400">AI</span> + 10% <span className="text-emerald-400">Human Approval</span>
-          </h2>
-          <p className="text-zinc-400 mt-4 max-w-2xl mx-auto text-sm md:text-base">
-            AI drafts, triages, scores, and generates architecture. A human approves the final 10%—keeping quality and trust intact.
-          </p>
+          <Link href="/enterprise" className="btn-ghost">Enterprise Solutions</Link>
         </div>
       </section>
 
@@ -111,7 +95,7 @@ export default function Home() {
         <p className="text-xs uppercase tracking-wider text-zinc-500 mb-4">Built for modern SaaS stacks</p>
         <div className="flex flex-wrap items-center justify-center gap-3">
           {integrations.map((name) => (
-            <span key={name} className="text-xs px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400">
+            <span key={name} className="text-xs px-3 py-1.5 rounded-lg surface text-zinc-400">
               {name}
             </span>
           ))}

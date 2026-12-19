@@ -29,15 +29,18 @@ export default function Footer() {
             <li><Link href="/integrations">Integrations</Link></li>
             <li><Link href="/enterprise">Enterprise</Link></li>
             <li><Link href="/pricing">Pricing</Link></li>
+            <li><Link href="/support-ticket">Customer Support</Link></li>
           </ul>
         </div>
         <div>
-          <p className="font-medium mb-2">Company</p>
+          <p className="font-medium mb-2">Company &amp; Legal</p>
           <ul className="space-y-1.5 text-zinc-500 text-xs">
             <li><Link href="/about">About</Link></li>
-            <li><Link href="/team">Team</Link></li>
             <li><Link href="/resources">Resources</Link></li>
             <li><Link href="/login">Sign in</Link></li>
+            <li>Privacy Notice</li>
+            <li>Terms of Service</li>
+            <li>Security</li>
           </ul>
         </div>
       </div>
